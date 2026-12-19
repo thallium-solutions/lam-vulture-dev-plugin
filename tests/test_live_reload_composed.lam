@@ -101,17 +101,9 @@ class Tab {
     }
 }
 
-async func nextOf(tab: Tab) -> str {
-    return await tab.next()
-}
-
 func nextOfAll(tabs: list[Tab]) -> list[str] {
     #- The next event of every tab, awaited concurrently. -#
-    # WORKAROUND (lamc 4.14.0 bug, /tmp/lam-pkg-compiler-bugs/
-    # async_method_comprehension.lam): `[tab.next() for tab in tabs]` builds
-    # a list of payloads instead of task handles and the generated Go does
-    # not build; a comprehension over an async top-level function works.
-    pending = [nextOf(tab) for tab in tabs]
+    pending = [tab.next() for tab in tabs]
     events: list[str] = []
     for task in pending {
         events.append(await task)

@@ -17,14 +17,14 @@ loop.
 
 ## Requirements
 
-- `lamc` 4.8.0 or newer (`>=4.8.0, <5`: `Os.modTime`); `lamc dev` comes with 4.5.0.
-- `@lam/vulture` 3.7.0 (`SseEmitter.wait` since 3.6.0), installed transitively.
+- `lamc` 5.0 or newer (`>=5.0, <6`).
+- `@lam/vulture` 3.8.0, installed transitively.
 
 ## Installation
 
 ```toml
 [dependencies]
-"@lam/vulture/dev-plugin" = { git = "https://github.com/thallium-solutions/lam-vulture-dev-plugin.git", ref = "1.2.3" }
+"@lam/vulture/dev-plugin" = { git = "https://github.com/thallium-solutions/lam-vulture-dev-plugin.git", ref = "1.3.0" }
 ```
 
 ```bash
